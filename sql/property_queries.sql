@@ -150,7 +150,6 @@ GROUP BY
     a.name,
     a.agency;
 
--- Display the agent dashboard.
 SELECT *
 FROM vw_agent_dashboard
 ORDER BY agent_id;
