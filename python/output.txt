@@ -1,0 +1,20 @@
+REJECTED SUBMISSIONS:
+(10, 'dev', 'A', 'AC', '2026-12-14 12:05:00') => Outside contest window
+(11, 'chen', 'D', 'AC', '2026-12-14 11:00:00') => Unknown problem
+(14, 'eva', 'C', 'OK', '2026-12-14 10:50:00') => Unknown verdict
+
+SCOREBOARD
+Rank | User | Score | Penalty | A | B | C
+1 | bala | 2000 | 125 | +1 (15) | . | +0 (90)
+2 | asha | 1500 | 72 | +0 (8) | +1 (44) | .
+3 | chen | 1500 | 139 | +0 (72) | +1 (47) | .
+
+FIRST BLOOD
+A: asha at 10:08:12
+B: asha at 10:44:10
+C: bala at 11:30:00
+
+ACCEPTANCE RATES
+A: 3/3 = 1.00
+B: 2/2 = 1.00
+C: 1/1 = 1.00

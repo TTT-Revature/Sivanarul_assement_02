@@ -1,3 +1,4 @@
+-- SQL-220 Task 1: Schema DDL, constraints, sample inserts, and invalid JSON validation
 
 CREATE DATABASE IF NOT EXISTS real_estate_db;
 USE real_estate_db;
@@ -103,15 +104,15 @@ INSERT INTO price_history (listing_id, changed_on, price) VALUES
 (6, '2026-11-05', 14200000),
 (7, '2026-11-20', 10500000);
 
---JSON VALIDATION
--- INSERT INTO listings
---     (listing_id, agent_id, city, locality, bhk, area_sqft,
---      listed_on, status, amenities)
--- VALUES
--- (8, 1, 'Chennai', 'OMR', 2, 1000,
---  '2026-12-01', 'ACTIVE', '{"parking": true, "lift": }');
-
--- 8. Verify inserted data
+-- SQL-220 Task 1: Verify inserted valid data
 SELECT * FROM agents;
 SELECT * FROM listings;
 SELECT * FROM price_history;
+
+-- SQL-220 Task 1: Show that inserting invalid JSON fails (expected MySQL ERROR 3140)
+INSERT INTO listings
+    (listing_id, agent_id, city, locality, bhk, area_sqft,
+     listed_on, status, amenities)
+VALUES
+(8, 1, 'Chennai', 'OMR', 2, 1000,
+ '2026-12-01', 'ACTIVE', '{"parking": true, "lift": }');

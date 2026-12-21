@@ -1,4 +1,6 @@
 USE real_estate_db;
+
+-- SQL-220 Task 2: Current price (latest price_history via ROW_NUMBER), price per sqft, and % drop from first price
 WITH price_details AS (
     SELECT
         listing_id,
@@ -44,6 +46,7 @@ JOIN first_prices AS fp
 ORDER BY l.listing_id;
 
 
+-- SQL-220 Task 3a: List ACTIVE listings with both parking and lift set to true (safe for {} and NULL)
 SELECT
     listing_id,
     city,
@@ -55,6 +58,7 @@ WHERE status = 'ACTIVE'
   AND JSON_UNQUOTE(JSON_EXTRACT(amenities, '$.lift')) = 'true';
 
 
+-- SQL-220 Task 3b: Count listings per amenity set to true (safe for {} and NULL)
 SELECT
     SUM(
         JSON_UNQUOTE(JSON_EXTRACT(amenities, '$.parking')) = 'true'
@@ -71,6 +75,7 @@ SELECT
 FROM listings;
 
 
+-- SQL-220 Task 4: For ACTIVE listings, average price per sqft by city/locality and PERCENT_RANK within city
 WITH current_prices AS (
     SELECT
         listing_id,
@@ -123,7 +128,7 @@ JOIN locality_average AS la
 ORDER BY lp.city, lp.price_per_sqft;
 
 
-
+-- SQL-220 Task 5: Create agent dashboard view (avg days on market for ACTIVE listings using DATEDIFF('2026-12-16', listed_on))
 CREATE OR REPLACE VIEW vw_agent_dashboard AS
 SELECT
     a.agent_id,
@@ -150,6 +155,7 @@ GROUP BY
     a.name,
     a.agency;
 
+-- SQL-220 Task 5: Query agent dashboard view
 SELECT *
 FROM vw_agent_dashboard
 ORDER BY agent_id;
